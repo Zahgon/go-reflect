@@ -1,9 +1,8 @@
+//go:build go1.13
 // +build go1.13
 
 package reflect
 
 // IsZero reports whether v is the zero value for its type.
 // It panics if the argument is invalid.
-func (v Value) IsZero() bool {
-	return toRV(v).IsZero()
-}
+func (v Value) IsZero() bool { _ = "STUB: not implemented"; return false }

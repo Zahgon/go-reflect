@@ -9,33 +9,22 @@ import (
 //go:noescape
 func ifaceIndir(Type) bool
 
-func arrayOf(i int, typ Type) Type {
-	return toT(reflect.ArrayOf(i, toRT(typ)))
-}
+func arrayOf(i int, typ Type) Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func chanOf(dir ChanDir, typ Type) Type {
-	return toT(reflect.ChanOf(dir, toRT(typ)))
-}
+func chanOf(dir ChanDir, typ Type) Type { _ = "STUB: not implemented"; return *new(Type) }
 
 func funcOf(in []Type, out []Type, variadic bool) Type {
-	return toT(reflect.FuncOf(toRTs(in), toRTs(out), variadic))
+	_ = "STUB: not implemented"
+	return *new(Type)
 }
 
-func mapOf(key Type, elem Type) Type {
-	return toT(reflect.MapOf(toRT(key), toRT(elem)))
-}
+func mapOf(key Type, elem Type) Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func ptrTo(typ Type) Type {
-	return toT(reflect.PtrTo(toRT(typ)))
-}
+func ptrTo(typ Type) Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func sliceOf(t Type) Type {
-	return toT(reflect.SliceOf(toRT(t)))
-}
+func sliceOf(t Type) Type { _ = "STUB: not implemented"; return *new(Type) }
 
-func structOf(fields []StructField) Type {
-	return ToType(reflect.StructOf(toRSFs(fields)))
-}
+func structOf(fields []StructField) Type { _ = "STUB: not implemented"; return *new(Type) }
 
 //go:linkname type_Align reflect.(*rtype).Align
 //go:noescape
@@ -162,8 +151,4 @@ var dummy struct {
 	x interface{}
 }
 
-func escape(x interface{}) {
-	if dummy.b {
-		dummy.x = x
-	}
-}
+func escape(x interface{}) { _ = "STUB: not implemented"; return }
